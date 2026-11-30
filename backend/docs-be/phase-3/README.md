@@ -10,9 +10,9 @@ Tài liệu kỹ thuật cho tầng nền tảng hỗ trợ (cross-cutting conce
 | :---: | :--- | :---: | :--- |
 | **3.1** | [Global Exception Handling](phase3.1.md) | ✅ Hoàn thành | `GlobalExceptionHandler`, `ApiErrorResponse`, `BusinessException`, `ErrorCode` |
 | **3.2** | [Request Validation](phase3.2.md) | ✅ Hoàn thành | Jakarta Bean Validation, `@Valid`, `fieldErrors` chuẩn hóa |
-| **3.3** | [Flyway Migrations Đa Schema](phase3.3.md) | ✅ Hoàn thành | V1–V5 migrations, schema `identity` & `organization`, chiến lược Flyway + Hibernate validate |
-| **3.4** | [Centralized Logging & Correlation ID](phase3.4.md) | 🚧 Đang triển khai | `TraceIdFilter`, MDC, `X-Trace-Id` header, Logstash JSON encoder |
-| **3.5** | [Actuator, Metrics & Health Indicators](phase3.5.md) | 🚧 Đang triển khai | Prometheus metrics, Custom Multi-Schema Health Check, bảo vệ actuator endpoints |
+| **3.3** | [Flyway Migrations Đa Schema](phase3.3.md) | ✅ Hoàn thành | V1–V12 migrations (`identity`, `organization`, `people`, `academic`, `curriculum`, `enrollment`, RBAC), chiến lược Flyway + Hibernate validate |
+| **3.4** | [Centralized Logging & Correlation ID](phase3.4.md) | ✅ Hoàn thành | `TraceIdFilter`, MDC, `X-Trace-Id` header, `logback-spring.xml` |
+| **3.5** | [Actuator, Metrics & Health Indicators](phase3.5.md) | ✅ Hoàn thành | Prometheus metrics, `MultiSchemaHealthIndicator`, bảo vệ actuator endpoints |
 
 ---
 

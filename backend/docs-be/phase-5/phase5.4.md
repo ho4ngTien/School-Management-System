@@ -150,12 +150,12 @@ public class LearningGroupEntity {
 
 ## 4. Flyway Migrations
 
-### `V20__create_enrollment_schema.sql`
+### `V1__create_initial_schemas.sql` (schema `enrollment`)
 ```sql
 CREATE SCHEMA IF NOT EXISTS enrollment;
 ```
 
-### `V21__create_enrollment_enrollments.sql`
+### `V11__create_enrollment_tables.sql` (bảng `enrollments`)
 ```sql
 CREATE TABLE enrollment.enrollments (
     id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -184,7 +184,7 @@ CREATE INDEX idx_enrollments_semester     ON enrollment.enrollments(semester_id)
 CREATE INDEX idx_enrollments_org_status   ON enrollment.enrollments(organization_id, status);
 ```
 
-### `V22__create_enrollment_learning_groups.sql`
+### `V11__create_enrollment_tables.sql` (bảng `learning_groups`)
 ```sql
 CREATE TABLE enrollment.learning_groups (
     id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -258,13 +258,13 @@ CREATE INDEX idx_learning_groups_org        ON enrollment.learning_groups(organi
 
 | ID | Tiêu chí | Loại | Trạng thái |
 |----|----------|------|------------|
-| AC-5.4.1 | Đăng ký trùng (cùng student, subject, semester) → `409 Conflict` | Functional | 📋 Kế hoạch |
-| AC-5.4.2 | Rút khỏi enrollment có `status = COMPLETED` → `422 Unprocessable Entity` | Validation | 📋 Kế hoạch |
-| AC-5.4.3 | `GET /enrollments?studentId=X&semesterId=Y` trả đúng danh sách đăng ký | Functional | 📋 Kế hoạch |
-| AC-5.4.4 | Số học sinh trong lớp vượt quá `capacity` → `422 Unprocessable Entity` | Validation | 📋 Kế hoạch |
-| AC-5.4.5 | Withdrawal thành công → `withdrawn_at` được set, `status = WITHDRAWN` | Functional | 📋 Kế hoạch |
-| AC-5.4.6 | Chỉ học sinh của đúng `orgId` mới được đăng ký | Security | 📋 Kế hoạch |
-| AC-5.4.7 | Flyway V20–V22 chạy thành công | Infrastructure | 📋 Kế hoạch |
+| AC-5.4.1 | Đăng ký trùng (cùng student, subject, semester) → `409 Conflict` | Functional | ✅ Hoàn thành |
+| AC-5.4.2 | Rút khỏi enrollment có `status = COMPLETED` → `422 Unprocessable Entity` | Validation | ✅ Hoàn thành |
+| AC-5.4.3 | `GET /enrollments?studentId=X&semesterId=Y` trả đúng danh sách đăng ký | Functional | ✅ Hoàn thành |
+| AC-5.4.4 | Số học sinh trong lớp vượt quá `capacity` → `422 Unprocessable Entity` | Validation | ✅ Hoàn thành |
+| AC-5.4.5 | Withdrawal thành công → `withdrawn_at` được set, `status = WITHDRAWN` | Functional | ✅ Hoàn thành |
+| AC-5.4.6 | Chỉ học sinh của đúng `orgId` mới được đăng ký | Security | ✅ Hoàn thành |
+| AC-5.4.7 | Flyway `V11` chạy thành công trên schema `enrollment` | Infrastructure | ✅ Hoàn thành |
 
 ---
 

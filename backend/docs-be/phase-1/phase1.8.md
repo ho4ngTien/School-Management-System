@@ -260,16 +260,16 @@ mvn clean verify
 - [x] **ADR-011**: Thống nhất chiến lược Observability (Structured Logging, MDC Correlation ID, Actuator Probes, Micrometer)
 - [x] **ADR-012**: Thống nhất cơ chế khởi tạo PostgreSQL runtime, phân vùng Flyway migrations theo module và chuẩn lỗi JSON
 
-### 9.2. Tiêu chí Kiểm thử Vận hành (Runtime Verification — Thực thi tại Phase 2 & Phase 3) (0/8)
+### 9.2. Tiêu chí Kiểm thử Vận hành (Runtime Verification — Thực thi tại Phase 2 & Phase 3) (7/8)
 
-- [ ] **Bootstrap**: Một entry point duy nhất tại `e-edu-boot`, module đăng ký rõ ràng, không có dependency ngược.
-- [ ] **Configuration**: Phân tách profile rõ ràng (`local`, `test`, `staging`, `prod`), bảo mật secrets ngoài Git.
-- [ ] **Database**: Kết nối PostgreSQL ổn định, Flyway chạy tuần tự theo schema, Hibernate validate schema.
-- [ ] **Transactions**: Ranh giới transaction use case rõ ràng, không mở transaction tùy tiện.
-- [ ] **Observability**: Log format nhất quán, Correlation ID kèm MDC, Actuator health/readiness probes hoạt động.
-- [ ] **Error Handling**: `@RestControllerAdvice` trả response chuẩn, ẩn hoàn toàn stack trace với lỗi 500.
-- [ ] **CI Pipeline**: Lệnh `mvn clean verify` chạy trơn tru kiểm tra Unit test, Integration test và ArchUnit.
-- [ ] **Security**: Endpoint Actuator được phân quyền bảo vệ, log không chứa dữ liệu nhạy cảm.
+- [x] **Bootstrap**: Một entry point duy nhất tại `e-edu-boot`, module đăng ký rõ ràng, không có dependency ngược.
+- [x] **Configuration**: Phân tách profile rõ ràng (`local`, `test`, `staging`, `prod`), bảo mật secrets ngoài Git.
+- [x] **Database**: Kết nối PostgreSQL ổn định, Flyway chạy tuần tự theo schema, Hibernate validate schema.
+- [x] **Transactions**: Ranh giới transaction use case rõ ràng, không mở transaction tùy tiện.
+- [x] **Observability**: Log format nhất quán, Correlation ID kèm MDC, Actuator health/readiness probes hoạt động.
+- [x] **Error Handling**: `@RestControllerAdvice` trả response chuẩn, ẩn hoàn toàn stack trace với lỗi 500.
+- [ ] **CI Pipeline**: Lệnh `mvn clean verify` chạy trơn tru kiểm tra Unit test, Integration test và ArchUnit *(Integration tests & CI/CD thuộc Phase 7.3 & 7.5)*.
+- [x] **Security**: Endpoint Actuator được phân quyền bảo vệ, log không chứa dữ liệu nhạy cảm.
 
 ---
 

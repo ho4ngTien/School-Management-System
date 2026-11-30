@@ -34,7 +34,7 @@ Hai module cốt lõi:
 | **4.4** | [JWT Token Management](phase4.4.md) | ✅ Hoàn thành | Spring Security 6 Stateless Filter Chain, `NimbusJwtEncoder/Decoder`, Refresh Token Rotation, Flyway V5 |
 | **4.5** | [Authentication Endpoints](phase4.5.md) | ✅ Hoàn thành | `POST /api/v1/auth/login`, `/refresh`, `/logout`; chống Timing Attack; `TokenResponse` contract |
 | **4.6** | [Tenant Resolution Context](phase4.6.md) | ✅ Hoàn thành | `TenantResolutionFilter`, `TenantContext` (ThreadLocal), `OrganizationMembershipQuery` Port |
-| **4.7** | [Dynamic RBAC & Authorization](phase4.7.md) | 🚧 Đang triển khai | Permission Catalog `DOMAIN_RESOURCE_ACTION`, Flyway V6, `@PreAuthorize`, Resource-Level anti-IDOR |
+| **4.7** | [Dynamic RBAC & Authorization](phase4.7.md) | ✅ Hoàn thành | Permission Catalog `DOMAIN_RESOURCE_ACTION`, Flyway V12, `@PreAuthorize`, Resource-Level anti-IDOR |
 
 ---
 
