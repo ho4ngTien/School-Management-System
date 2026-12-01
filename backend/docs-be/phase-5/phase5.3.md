@@ -168,12 +168,12 @@ public class CurriculumSubjectEntity {
 
 ## 4. Flyway Migrations
 
-### `V17__create_curriculum_schema.sql`
+### `V1__create_initial_schemas.sql` (schema `curriculum`)
 ```sql
 CREATE SCHEMA IF NOT EXISTS curriculum;
 ```
 
-### `V18__create_curriculum_subjects.sql`
+### `V10__create_curriculum_tables.sql` (bảng `subjects`)
 ```sql
 CREATE TABLE curriculum.subjects (
     id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -194,7 +194,7 @@ CREATE INDEX idx_subjects_org    ON curriculum.subjects(organization_id);
 CREATE INDEX idx_subjects_status ON curriculum.subjects(status);
 ```
 
-### `V19__create_curriculum_curricula.sql`
+### `V10__create_curriculum_tables.sql` (bảng `curricula` & `curriculum_subjects`)
 ```sql
 CREATE TABLE curriculum.curricula (
     id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -281,13 +281,13 @@ CREATE INDEX idx_curriculum_subjects_subject    ON curriculum.curriculum_subject
 
 | ID | Tiêu chí | Loại | Trạng thái |
 |----|----------|------|------------|
-| AC-5.3.1 | Môn học với `code` trùng trong cùng org → `409 Conflict` | Functional | 📋 Kế hoạch |
-| AC-5.3.2 | `credits <= 0` → `400 Bad Request` | Validation | 📋 Kế hoạch |
-| AC-5.3.3 | Thêm môn DEPRECATED vào chương trình → `422 Unprocessable Entity` | Validation | 📋 Kế hoạch |
-| AC-5.3.4 | Thêm môn đã tồn tại trong chương trình → `409 Conflict` | Functional | 📋 Kế hoạch |
-| AC-5.3.5 | `GET /curricula/{id}` trả về danh sách môn học kèm `is_required`, `sequence_order` | Functional | 📋 Kế hoạch |
-| AC-5.3.6 | Xóa `Curriculum` → cascade xóa `CurriculumSubject` liên quan | Functional | 📋 Kế hoạch |
-| AC-5.3.7 | Flyway migration tạo đúng schema `curriculum` và các bảng | Infrastructure | 📋 Kế hoạch |
+| AC-5.3.1 | Môn học với `code` trùng trong cùng org → `409 Conflict` | Functional | ✅ Hoàn thành |
+| AC-5.3.2 | `credits <= 0` → `400 Bad Request` | Validation | ✅ Hoàn thành |
+| AC-5.3.3 | Thêm môn DEPRECATED vào chương trình → `422 Unprocessable Entity` | Validation | ✅ Hoàn thành |
+| AC-5.3.4 | Thêm môn đã tồn tại trong chương trình → `409 Conflict` | Functional | ✅ Hoàn thành |
+| AC-5.3.5 | `GET /curricula/{id}` trả về danh sách môn học kèm `is_required`, `sequence_order` | Functional | ✅ Hoàn thành |
+| AC-5.3.6 | Xóa `Curriculum` → cascade xóa `CurriculumSubject` liên quan | Functional | ✅ Hoàn thành |
+| AC-5.3.7 | Flyway migration `V10` tạo đúng schema `curriculum` và các bảng | Infrastructure | ✅ Hoàn thành |
 
 ---
 

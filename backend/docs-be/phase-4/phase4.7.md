@@ -22,7 +22,7 @@ Hệ thống phân quyền E-Edu áp dụng kiến trúc **4 tầng kiểm soát
 | Mã AC | Tiêu chí | Chi tiết kỹ thuật |
 | :---: | :--- | :--- |
 | **AC-4.7.1** | **Permission Model & Canonical Catalog** | Permission có cấu trúc `DOMAIN_RESOURCE_ACTION` (ví dụ: `ORGANIZATION_MEMBER_INVITE`, `ASSESSMENT_GRADE_WRITE`). Phân biệt System Permission và Organization-scoped Permission. |
-| **AC-4.7.2** | **Flyway Migration V6 (Roles & Permissions Schema)** | Migration `V6__create_organization_roles_and_permissions.sql` tạo 4 bảng: `organization.roles`, `organization.permissions`, `organization.role_permissions`, `organization.membership_roles`. |
+| **AC-4.7.2** | **Flyway Migration V12 (Roles & Permissions Schema)** | Migration `V12__create_organization_roles_and_permissions.sql` tạo 4 bảng: `organization.roles`, `organization.permissions`, `organization.role_permissions`, `organization.membership_roles`. |
 | **AC-4.7.3** | **Dynamic Permission Loading** | Tại thời điểm xác thực JWT, hệ thống tra cứu danh sách quyền từ DB và nạp vào `SecurityContext` dưới dạng `GrantedAuthority`. Quyền phản ánh tức thì khi thay đổi trong DB. |
 | **AC-4.7.4** | **Method-Level Security (`@PreAuthorize`)** | `@EnableMethodSecurity` được kích hoạt. Mọi service method quan trọng đều có `@PreAuthorize("hasAuthority('PERMISSION_CODE')")`. |
 | **AC-4.7.5** | **Resource-Level Authorization (Anti-IDOR)** | Module sở hữu dữ liệu tự thẩm định quyền truy cập thực thể: luôn filter `WHERE organization_id = :orgId` ngay trong SQL query, không bao giờ tải dữ liệu rồi lọc bằng Java. |
@@ -60,7 +60,7 @@ ACTION: READ, WRITE, DELETE, INVITE, REVOKE, EVALUATE
 
 ## 4. Thiết kế Database Schema (Flyway V6)
 
-### `V6__create_organization_roles_and_permissions.sql`
+### `V12__create_organization_roles_and_permissions.sql`
 
 ```sql
 -- Bảng danh mục quyền hạn

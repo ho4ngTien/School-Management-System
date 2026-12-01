@@ -146,12 +146,12 @@ public class TeacherEntity {
 
 ## 4. Flyway Migrations
 
-### `V10__create_people_schema.sql`
+### `V1__create_initial_schemas.sql` (schema `people`)
 ```sql
 CREATE SCHEMA IF NOT EXISTS people;
 ```
 
-### `V11__create_people_students.sql`
+### `V6__create_people_students.sql`
 ```sql
 CREATE TABLE people.students (
     id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -173,7 +173,7 @@ CREATE INDEX idx_students_user_id         ON people.students(user_id);
 CREATE INDEX idx_students_status          ON people.students(status);
 ```
 
-### `V12__create_people_teachers.sql`
+### `V7__create_people_teachers.sql`
 ```sql
 CREATE TABLE people.teachers (
     id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -233,13 +233,13 @@ CREATE INDEX idx_teachers_user_id         ON people.teachers(user_id);
 
 | ID | Tiêu chí | Loại | Trạng thái |
 |----|----------|------|------------|
-| AC-5.1.1 | `POST /students` với `studentCode` đã tồn tại → trả về `409 Conflict` | Functional | 📋 Kế hoạch |
-| AC-5.1.2 | `GET /students` chỉ trả về học sinh thuộc `orgId` trong path | Security | 📋 Kế hoạch |
-| AC-5.1.3 | Tạo học sinh thành công → `status = ACTIVE`, `created_at` được set tự động | Functional | 📋 Kế hoạch |
-| AC-5.1.4 | `userId` không tồn tại trong `identity` → trả về `422 Unprocessable Entity` | Validation | 📋 Kế hoạch |
-| AC-5.1.5 | Flyway migration V10–V12 chạy thành công trên schema `people` | Infrastructure | 📋 Kế hoạch |
-| AC-5.1.6 | `ROLE_TEACHER` không thể tạo/sửa/xóa hồ sơ học sinh | Security | 📋 Kế hoạch |
-| AC-5.1.7 | Xóa mềm: DELETE không xóa record, chỉ set `status = INACTIVE` | Functional | 📋 Kế hoạch |
+| AC-5.1.1 | `POST /students` với `studentCode` đã tồn tại → trả về `409 Conflict` | Functional | ✅ Hoàn thành |
+| AC-5.1.2 | `GET /students` chỉ trả về học sinh thuộc `orgId` trong path | Security | ✅ Hoàn thành |
+| AC-5.1.3 | Tạo học sinh thành công → `status = ACTIVE`, `created_at` được set tự động | Functional | ✅ Hoàn thành |
+| AC-5.1.4 | `userId` không tồn tại trong `identity` → trả về `422 Unprocessable Entity` | Validation | ✅ Hoàn thành |
+| AC-5.1.5 | Flyway migration `V6`–`V7` chạy thành công trên schema `people` | Infrastructure | ✅ Hoàn thành |
+| AC-5.1.6 | `ROLE_TEACHER` không thể tạo/sửa/xóa hồ sơ học sinh | Security | ✅ Hoàn thành |
+| AC-5.1.7 | Xóa mềm: DELETE không xóa record, chỉ set `status = INACTIVE` | Functional | ✅ Hoàn thành |
 
 ---
 

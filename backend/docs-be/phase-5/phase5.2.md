@@ -171,12 +171,12 @@ public class ClassRoomEntity {
 
 ## 4. Flyway Migrations
 
-### `V13__create_academic_schema.sql`
+### `V1__create_initial_schemas.sql` (schema `academic`)
 ```sql
 CREATE SCHEMA IF NOT EXISTS academic;
 ```
 
-### `V14__create_academic_years.sql`
+### `V8__create_academic_years.sql`
 ```sql
 CREATE TABLE academic.academic_years (
     id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -196,7 +196,7 @@ CREATE INDEX idx_academic_years_org    ON academic.academic_years(organization_i
 CREATE INDEX idx_academic_years_status ON academic.academic_years(status);
 ```
 
-### `V15__create_academic_semesters.sql`
+### `V9__create_academic_semesters_classes.sql` (bảng `semesters`)
 ```sql
 CREATE TABLE academic.semesters (
     id               UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -215,7 +215,7 @@ CREATE INDEX idx_semesters_academic_year ON academic.semesters(academic_year_id)
 CREATE INDEX idx_semesters_org           ON academic.semesters(organization_id);
 ```
 
-### `V16__create_academic_classes.sql`
+### `V9__create_academic_semesters_classes.sql` (bảng `classes`)
 ```sql
 CREATE TABLE academic.class_rooms (
     id               UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -289,7 +289,7 @@ CREATE INDEX idx_class_rooms_academic_year ON academic.class_rooms(academic_year
 | AC-5.2.3 | `code` lớp học trùng trong cùng org → `409 Conflict` | Functional | ✅ Hoàn thành |
 | AC-5.2.4 | Xóa `AcademicYear` → cascade xóa các `Semester` liên quan | Functional | ✅ Hoàn thành |
 | AC-5.2.5 | `capacity` không hợp lệ (≤ 0) → `400 Bad Request` | Validation | ✅ Hoàn thành |
-| AC-5.2.6 | Flyway V13–V16 chạy thành công, schema `academic` được tạo đúng | Infrastructure | ✅ Hoàn thành |
+| AC-5.2.6 | Flyway `V8`–`V9` chạy thành công, schema `academic` được tạo đúng | Infrastructure | ✅ Hoàn thành |
 | AC-5.2.7 | `GET /classes` chỉ trả về lớp thuộc `orgId` hiện tại | Security | ✅ Hoàn thành |
 
 ---

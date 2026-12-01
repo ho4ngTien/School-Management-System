@@ -2,7 +2,7 @@
 
 > **Dự án:** E-Edu Backend · Java 21 + Spring Boot 3.4 · Modular Monolith  
 > **Cơ sở dữ liệu:** PostgreSQL 16  
-> **Trạng thái:** ✅ Hoàn thành (V1–V5), 🗓 V6 Đang lên kế hoạch
+> **Trạng thái:** ✅ Hoàn thành (V1–V12)
 
 ---
 
@@ -51,17 +51,23 @@ V{n}__{description}.sql
 ## 3. Cấu trúc Thư mục
 
 ```
-src/
+boot/src/
 └── main/
     └── resources/
         └── db/
             └── migration/
                 ├── V1__create_initial_schemas.sql
-                ├── V2__create_users_table.sql
-                ├── V3__create_organizations_table.sql
-                ├── V4__create_organization_memberships_table.sql
-                ├── V5__create_refresh_tokens_table.sql
-                └── (V6__create_rbac_tables.sql)  ← Kế hoạch
+                ├── V2__create_identity_users.sql
+                ├── V3__create_organizations.sql
+                ├── V4__create_organization_memberships.sql
+                ├── V5__create_identity_refresh_tokens.sql
+                ├── V6__create_people_students.sql
+                ├── V7__create_people_teachers.sql
+                ├── V8__create_academic_years.sql
+                ├── V9__create_academic_semesters_classes.sql
+                ├── V10__create_curriculum_tables.sql
+                ├── V11__create_enrollment_tables.sql
+                └── V12__create_organization_roles_and_permissions.sql
 ```
 
 ---
@@ -253,13 +259,13 @@ COMMENT ON COLUMN identity.refresh_tokens.revoked_at  IS 'Thời điểm token b
 
 ---
 
-### V6 — RBAC Tables (Kế hoạch)
+### V12 — RBAC Tables (Đã triển khai)
 
-**File dự kiến:** `V6__create_rbac_tables.sql`
+**File thực tế:** `V12__create_organization_roles_and_permissions.sql` *(V6–V11 dành cho các module Phase 5: `people`, `academic`, `curriculum`, `enrollment`)*
 
 ```sql
 -- ============================================================
--- V6 (KẾ HOẠCH): Role-Based Access Control tables
+-- V12 (ĐÃ TRIỂN KHAI): Role-Based Access Control tables (UUID PK)
 -- ============================================================
 
 -- Roles trong phạm vi tổ chức

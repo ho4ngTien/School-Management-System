@@ -1,7 +1,7 @@
 # Phase 3.5 — Spring Boot Actuator, Metrics & Health Indicators (Prometheus)
 
 > **Dự án:** E-Edu Backend · Java 21 + Spring Boot 3.4 · Modular Monolith  
-> **Trạng thái:** 🚧 Đang triển khai
+> **Trạng thái:** ✅ Hoàn thành
 
 ---
 
